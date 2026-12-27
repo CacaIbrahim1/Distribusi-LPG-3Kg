@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Chaincode LPG 3 kg (localhost)</title>
+<style>
+  :root {
+    --bg: #f4f6f8; --card: #ffffff; --ink: #1c2b33; --muted: #5b6b75; --line: #d9e0e5;
+    --brand: #0d5c63; --brand-soft: #e1f1f2;
+    --ok: #1b7a3d; --ok-soft: #e3f4e8; --bad: #b3261e; --bad-soft: #fbe9e7;
+    --warn: #a15c00; --warn-soft: #fff1d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--brand); color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+  header h1 { margin: 0; font-size: 20px; }
+  header span { font-size: 13px; opacity: .85; }
+  main { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; gap: 16px; padding: 16px 24px 32px; align-items: start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+  section h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: .02em; }
+  label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 3px; }
+  select, input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; color: var(--ink); }
+  select:focus, input:focus, button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+  button { font: inherit; border: 1px solid var(--brand); background: var(--brand); color: #fff; padding: 9px 14px; border-radius: 6px; cursor: pointer; }
+  button.sekunder { background: #fff; color: var(--brand); }
+  button:disabled { opacity: .55; cursor: wait; }
+  .baris { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .petunjuk { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .hasil { border-left: 6px solid var(--line); padding: 10px 12px; border-radius: 6px; background: #fafbfc; }
+  .hasil.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .hasil.tolak { border-color: var(--bad); background: var(--bad-soft); }
+  .hasil .judul { font-weight: 700; }
+  .hasil .ok-teks { color: var(--ok); } .hasil .tolak-teks { color: var(--bad); }
+  .hasil code, .tx code { font: 12.5px Consolas, monospace; }
+  pre { margin: 8px 0 0; padding: 8px 10px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font: 12px/1.4 Consolas, monospace; max-height: 240px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+  .kartu-pgk { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pgk { flex: 1 1 260px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .pgk h3 { margin: 0 0 4px; font-size: 14px; }
+  .bar { height: 8px; background: #e6ebee; border-radius: 4px; overflow: hidden; margin: 6px 0 2px; }
+  .bar > i { display: block; height: 100%; background: var(--brand); }
+  .lencana { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 10px; font-weight: 600; }
+  .lencana.aktif { background: var(--ok-soft); color: var(--ok); }
+  .lencana.beku { background: var(--bad-soft); color: var(--bad); }
+  .do { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; cursor: pointer; }
+  .do:hover { border-color: var(--brand); }
+  .do.dipilih { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+  .do .atas { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .langkah { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .chip { font-size: 11.5px; padding: 3px 8px; border-radius: 12px; background: #eceff1; color: #78909c; }
+  .chip.lewat { background: var(--brand-soft); color: var(--brand); }
+  .chip.kini { background: var(--brand); color: #fff; font-weight: 700; }
+  .chip.selisih { background: var(--warn); color: #fff; font-weight: 700; }
+  .chip.batal { background: var(--bad); color: #fff; font-weight: 700; }
+  .chip.selesai { background: var(--ok); color: #fff; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .tx { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .tx .st { font-weight: 700; margin-right: 6px; }
+  .tx .st.ok { color: var(--ok); } .tx .st.tolak { color: var(--bad); }
+  .tx .galat { color: var(--bad); display: block; margin-top: 2px; }
+  .kosong { color: var(--muted); font-style: italic; font-size: 13px; }
+  .waktu { display: flex; gap: 8px; align-items: end; }
+  .waktu > div { flex: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Demo Chaincode LPG 3 kg bersubsidi</h1>
+  <span>Ledger tiruan di localhost: kode chaincode sama dengan yang akan dipasang di Fabric, tanpa jaringan.</span>
+</header>
+
+<main>
+  <div>
+    <section id="panel-form">
+      <h2>1. Pilih pemanggil dan fungsi</h2>
+      <label for="msp">Organisasi pemanggil (MSP)</label>
+      <select id="msp">
+        <option value="DisperindagMSP">DisperindagMSP</option>
+        <option value="SPBEMSP">SPBEMSP</option>
+        <option value="AgenMSP">AgenMSP</option>
+        <option value="PangkalanMSP">PangkalanMSP</option>
+      </select>
+      <div id="kotak-id">
+        <label for="ident" id="label-ident">ID identitas</label>
+        <input id="ident" autocomplete="off">
+      </div>
+      <label for="fungsi">Fungsi</label>
+      <select id="fungsi"></select>
+      <div class="petunjuk" id="petunjuk"></div>
+      <div id="param"></div>
+      <div class="baris">
+        <button id="jalankan">Jalankan</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Hasil</h2>
+      <div id="hasil" class="kosong">Belum ada transaksi. Pilih fungsi lalu tekan Jalankan.</div>
+    </section>
+
+    <section>
+      <h2>Pengaturan demo</h2>
+      <div class="baris" style="margin-top:0">
+        <button class="sekunder" id="data-awal">Isi data awal</button>
+        <button class="sekunder" id="reset">Reset ledger</button>
+      </div>
+      <div class="petunjuk">Data awal: pangkalan PGK001 (agen AGN01, kuota 500) dan penerima PNR001 (kuota 3).</div>
+      <div class="waktu">
+        <div>
+          <label for="waktu">Waktu simulasi (ISO, untuk mencoba pergantian bulan)</label>
+          <input id="waktu" autocomplete="off">
+        </div>
+        <button class="sekunder" id="set-waktu">Atur</button>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <section>
+      <h2>Pangkalan</h2>
+      <div id="pangkalan" class="kartu-pgk"></div>
+    </section>
+    <section>
+      <h2>Delivery Order <span class="petunjuk">(klik untuk memilih dan melihat riwayatnya)</span></h2>
+      <div id="do"></div>
+    </section>
+    <section>
+      <h2>Penerima dan penjualan</h2>
+      <div id="penerima"></div>
+    </section>
+    <section>
+      <h2>Jejak transaksi (terbaru di atas)</h2>
+      <div id="log"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+'use strict';
+
+const ORG = { D: 'DisperindagMSP', S: 'SPBEMSP', A: 'AgenMSP', P: 'PangkalanMSP' };
+const STATUS_DO = ['DIAJUKAN', 'DITERBITKAN', 'TERISI', 'DITERIMA_AGEN', 'DIKIRIM', 'DITERIMA'];
+
+// Definisi fungsi: parameter, contoh isi, organisasi yang lazim memanggil, dan apakah query.
+const FUNGSI = [
+  { n: 'DaftarkanPangkalan', org: ORG.D, ket: 'Membuat aset Pangkalan (Disperindag).',
+    p: [['pangkalanId', 'PGK001'], ['nama', 'Pangkalan Maju'], ['agenId', 'AGN01'], ['kuotaBulanan', '500']] },
+  { n: 'DaftarkanPenerima', org: ORG.D, ket: 'Mendaftarkan penerima dengan ID samaran (Disperindag).',
+    p: [['penerimaId', 'PNR001'], ['pangkalanId', 'PGK001'], ['kategori', 'RUMAH_TANGGA', ['RUMAH_TANGGA', 'USAHA_MIKRO']], ['kuotaBulanan', '3']] },
+  { n: 'UbahStatusPangkalan', org: ORG.D, ket: 'T13/T14: bekukan atau aktifkan pangkalan (Disperindag).',
+    p: [['pangkalanId', 'PGK001'], ['statusBaru', 'DIBEKUKAN', ['DIBEKUKAN', 'AKTIF']], ['alasan', 'Pemeriksaan stok']] },
+  { n: 'AjukanPesananIsi', org: ORG.A, id: 'AGN01', ket: 'T1: agen membuat DO berstatus DIAJUKAN.',
+    p: [['doId', 'DO001'], ['pangkalanId', 'PGK001'], ['jumlah', '100']] },
+  { n: 'TerbitkanDO', org: ORG.S, ket: 'T2: SPBE menerbitkan DO dan mereservasi kuota.', p: [['doId', 'DO001']] },
+  { n: 'CatatHasilIsi', org: ORG.S, ket: 'T3: hasil pengisian dan uji kebocoran (SPBE).',
+    p: [['doId', 'DO001'], ['jumlahTerisi', '100'], ['lolosUjiBocor', 'true', ['true', 'false']]] },
+  { n: 'TerimaDiAgen', org: ORG.A, id: 'AGN01', ket: 'T4/T5: agen menerima; jumlah kurang menjadi SELISIH.',
+    p: [['doId', 'DO001'], ['jumlahDiterima', '100']] },
+  { n: 'KirimTabung', org: ORG.A, id: 'AGN01', ket: 'T6: agen memuat dan mengirim ke pangkalan.',
+    p: [['doId', 'DO001'], ['sopirId', 'SOPIR01'], ['jumlahDimuat', '100']] },
+  { n: 'TerimaDiPangkalan', org: ORG.P, id: 'PGK001', ket: 'T7/T8: pangkalan menerima; jumlah kurang menjadi SELISIH.',
+    p: [['doId', 'DO001'], ['jumlahDiterima', '100']] },
+  { n: 'SelesaikanSelisih', org: ORG.D, ket: 'T9/T10: Disperindag memutuskan penyelesaian selisih.',
+    p: [['doId', 'DO001'], ['catatan', 'Susut di perjalanan, disetujui']] },
+  { n: 'BatalkanDO', org: ORG.A, id: 'AGN01', ket: 'T11/T12: batal saat DIAJUKAN (agen) atau DITERBITKAN (agen/SPBE); kuota kembali.',
+    p: [['doId', 'DO001'], ['alasan', 'Pesanan ditunda']] },
+  { n: 'JualKePenerima', org: ORG.P, id: 'PGK001', ket: 'Pangkalan menjual ke penerima; cek kuota penerima dan stok.',
+    p: [['trxId', 'TRX001'], ['penerimaId', 'PNR001'], ['jumlah', '2']] },
+  { n: 'BacaAset', org: ORG.D, q: true, ket: 'Query satu aset. Kunci: PGK#..., DO#..., PNR#..., TRX#...', p: [['kunci', 'DO#DO001']] },
+  { n: 'RiwayatAset', org: ORG.D, q: true, ket: 'Riwayat perubahan aset (getHistoryForKey).', p: [['kunci', 'DO#DO001']] },
+  { n: 'DaftarDOPerStatus', org: ORG.D, q: true, ket: 'Daftar DO menurut status.',
+    p: [['status', 'DIAJUKAN', ['DIAJUKAN', 'DITERBITKAN', 'TERISI', 'DITERIMA_AGEN', 'DIKIRIM', 'DITERIMA', 'SELISIH', 'DIBATALKAN']]] },
+  { n: 'LaporanBulanan', org: ORG.D, q: true, ket: 'Rekap DO dan penjualan satu pangkalan per bulan.',
+    p: [['pangkalanId', 'PGK001'], ['periode', '2026-01']] }
+];
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, ...anak) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else e.setAttribute(k, v); }
+  for (const a of anak) e.append(a instanceof Node ? a : document.createTextNode(String(a)));
+  return e;
+};
+
+let pilihDO = null;
+let sibuk = false;
+
+// ---------- formulir ----------
+function isiFungsi() {
+  const sel = $('fungsi');
+  const grup = [['Menulis (transaksi)', FUNGSI.filter(f => !f.q)], ['Membaca (query)', FUNGSI.filter(f => f.q)]];
+  for (const [judul, daftar] of grup) {
+    const og = el('optgroup', { label: judul });
+    for (const f of daftar) og.append(el('option', { value: f.n }, f.n));
+    sel.append(og);
+  }
+}
+
+function fungsiAktif() { return FUNGSI.find(f => f.n === $('fungsi').value); }
+
+function ubahKotakId() {
+  const msp = $('msp').value;
+  const kotak = $('kotak-id');
+  if (msp === 'AgenMSP') { kotak.style.display = ''; $('label-ident').textContent = 'ID agen (atribut agenId)'; }
+  else if (msp === 'PangkalanMSP') { kotak.style.display = ''; $('label-ident').textContent = 'ID pangkalan (atribut pangkalanId)'; }
+  else { kotak.style.display = 'none'; }
+}
+
+function bangunParam() {
+  const f = fungsiAktif();
+  $('petunjuk').textContent = f.ket + (f.q ? ' Query tidak mengubah ledger.' : '');
+  const wadah = $('param');
+  wadah.replaceChildren();
+  for (const [nama, contoh, pilihan] of f.p) {
+    wadah.append(el('label', { for: 'p-' + nama }, nama));
+    if (pilihan) {
+      const s = el('select', { id: 'p-' + nama });
+      for (const o of pilihan) s.append(el('option', { value: o }, o));
+      s.value = contoh;
+      wadah.append(s);
+    } else {
+      const i = el('input', { id: 'p-' + nama, autocomplete: 'off' });
+      i.value = (nama === 'doId' && pilihDO) ? pilihDO : contoh;
+      wadah.append(i);
+    }
+  }
+}
+
+function pilihFungsi() {
+  const f = fungsiAktif();
+  $('msp').value = f.org;                       // pemanggil lazim; boleh diganti untuk mencoba penolakan
+  ubahKotakId();
+  $('ident').value = f.id || '';
+  bangunParam();
+}
+
+// ---------- API ----------
+async function api(jalur, badan) {
+  const r = await fetch(jalur, {
+    method: badan === undefined ? 'GET' : 'POST',
+    headers: badan === undefined ? {} : { 'Content-Type': 'application/json' },
+    body: badan === undefined ? undefined : JSON.stringify(badan)
+  });
+  return r.json();
+}
+
+async function panggil(msp, id, fungsi, args) {
+  return api('/api/invoke', { msp, id, fungsi, args });
+}
+
+async function jalankan() {
+  if (sibuk) return;
+  const f = fungsiAktif();
+  const args = f.p.map(([nama]) => $('p-' + nama).value);
+  sibuk = true; $('jalankan').disabled = true;
+  try {
+    const msp = $('msp').value;
+    const id = $('ident').value.trim();
+    const r = await panggil(msp, id, f.n, args);
+    tampilHasil(msp, id, f, args, r);
+    await segarkan();
+  } catch (e) {
+    $('hasil').replaceChildren(el('div', { class: 'hasil tolak' }, 'Gagal menghubungi server: ' + e.message));
+  } finally {
+    sibuk = false; $('jalankan').disabled = false;
+  }
+}
+
+function tampilHasil(msp, id, f, args, r) {
+  const siapa = msp + ((msp === 'AgenMSP' || msp === 'PangkalanMSP') && id ? ` (${id})` : '');
+  const kotak = el('div', { class: 'hasil ' + (r.ok ? 'ok' : 'tolak') });
+  kotak.append(el('div', { class: 'judul ' + (r.ok ? 'ok-teks' : 'tolak-teks') },
+    r.ok ? (f.q ? 'QUERY BERHASIL' : 'TRANSAKSI DITERIMA') : 'DITOLAK'));
+  kotak.append(el('div', {}, el('code', {}, `${siapa} → ${f.n}(${args.join(', ')})`)));
+  if (!r.ok) {
+    const [kode, ...sisa] = String(r.galat).split(': ');
+    kotak.append(el('div', {}, 'Kode: ', el('code', {}, sisa.length ? kode : '-')));
+    kotak.append(el('div', {}, sisa.length ? sisa.join(': ') : r.galat));
+    kotak.append(el('div', { class: 'petunjuk' }, 'Tidak ada perubahan pada ledger.'));
+  } else {
+    if (!f.q) kotak.append(el('div', { class: 'petunjuk' }, 'Transaksi ' + r.txId));
+    if (r.event) {
+      kotak.append(el('div', {}, 'Event: ', el('code', {}, r.event.nama + ' ' + JSON.stringify(r.event.payload))));
+    }
+    if (r.hasil !== undefined && r.hasil !== '') kotak.append(el('pre', {}, JSON.stringify(r.hasil, null, 2)));
+  }
+  $('hasil').replaceChildren(kotak);
+}
+
+// ---------- tampilan state ----------
+function renderPangkalan(daftar) {
+  const w = $('pangkalan'); w.replaceChildren();
+  if (!daftar.length) { w.append(el('div', { class: 'kosong' }, 'Belum ada pangkalan. Tekan "Isi data awal".')); return; }
+  for (const p of daftar) {
+    const persen = Math.min(100, Math.round(p.kuotaTerpakai / p.kuotaBulanan * 100));
+    const k = el('div', { class: 'pgk' });
+    k.append(el('h3', {}, `${p.pangkalanId}  `, el('span', { class: 'lencana ' + (p.status === 'AKTIF' ? 'aktif' : 'beku') }, p.status)));
+    k.append(el('div', { class: 'petunjuk' }, `${p.nama} · agen ${p.agenId} · periode ${p.periode}`));
+    const bar = el('div', { class: 'bar' }, el('i', { style: `width:${persen}%` }));
+    k.append(bar);
+    k.append(el('div', {}, `Kuota terpakai ${p.kuotaTerpakai} / ${p.kuotaBulanan}`));
+    k.append(el('div', {}, `Stok tabung isi: ${p.stokIsi}`));
+    w.append(k);
+  }
+}
+
+function renderDO(daftar) {
+  const w = $('do'); w.replaceChildren();
+  if (!daftar.length) { w.append(el('div', { class: 'kosong' }, 'Belum ada DO. Jalankan AjukanPesananIsi sebagai AgenMSP.')); return; }
+  for (const d of daftar) {
+    const lewat = new Set(d.tahap.map(t => t.status));
+    const kartu = el('div', { class: 'do' + (pilihDO === d.doId ? ' dipilih' : '') });
+    kartu.append(el('div', { class: 'atas' },
+      el('strong', {}, d.doId),
+      el('span', {}, `pangkalan ${d.pangkalanId} · jumlah DO ${d.jumlahDO} · terisi ${d.jumlahTerisi} · agen ${d.jumlahDiterimaAgen} · dimuat ${d.jumlahDimuat} · pangkalan ${d.jumlahDiterimaPangkalan}`)));
+    const baris = el('div', { class: 'langkah' });
+    for (const s of STATUS_DO) {
+      let kelas = 'chip';
+      if (d.status === s) kelas += s === 'DITERIMA' ? ' selesai' : ' kini';
+      else if (lewat.has(s)) kelas += ' lewat';
+      baris.append(el('span', { class: kelas }, s));
+    }
+    if (d.status === 'SELISIH') baris.append(el('span', { class: 'chip selisih' }, 'SELISIH di ' + d.titikSelisih));
+    else if (lewat.has('SELISIH')) baris.append(el('span', { class: 'chip lewat' }, 'SELISIH (selesai)'));
+    if (d.status === 'DIBATALKAN') baris.append(el('span', { class: 'chip batal' }, 'DIBATALKAN'));
+    kartu.append(baris);
+    if (d.catatan) kartu.append(el('div', { class: 'petunjuk' }, 'Catatan: ' + d.catatan));
+    kartu.addEventListener('click', () => pilihKartuDO(d.doId));
+    w.append(kartu);
+  }
+}
+
+function renderPenerima(penerima, transaksi) {
+  const w = $('penerima'); w.replaceChildren();
+  if (!penerima.length) { w.append(el('div', { class: 'kosong' }, 'Belum ada penerima.')); return; }
+  const t = el('table');
+  t.append(el('tr', {}, ...['Penerima', 'Pangkalan', 'Kategori', 'Kuota terpakai', 'Periode'].map(h => el('th', {}, h))));
+  for (const p of penerima) {
+    t.append(el('tr', {}, el('td', {}, p.penerimaId), el('td', {}, p.pangkalanId), el('td', {}, p.kategori),
+      el('td', {}, `${p.kuotaTerpakai} / ${p.kuotaBulanan}`), el('td', {}, p.periode)));
+  }
+  w.append(t);
+  if (transaksi.length) {
+    w.append(el('div', { class: 'petunjuk', style: 'margin-top:10px' },
+      'Penjualan: ' + transaksi.map(x => `${x.trxId} (${x.penerimaId}, ${x.jumlah})`).join(' · ')));
+  }
+}
+
+function renderLog(log) {
+  const w = $('log'); w.replaceChildren();
+  if (!log.length) { w.append(el('div', { class: 'kosong' }, 'Belum ada transaksi.')); return; }
+  for (const x of log) {
+    const baris = el('div', { class: 'tx' });
+    baris.append(el('span', { class: 'st ' + (x.ok ? 'ok' : 'tolak') }, x.ok ? (x.commit ? 'DITERIMA' : 'QUERY') : 'DITOLAK'));
+    const pem = x.pemanggil.msp + (Object.values(x.pemanggil.attrs || {}).length ? ` (${Object.values(x.pemanggil.attrs).join(', ')})` : '');
+    baris.append(el('code', {}, `${x.txId} ${pem} → ${x.fungsi}(${x.args.join(', ')})`));
+    if (x.ok && x.event) baris.append(el('span', { class: 'petunjuk' }, '  event ' + x.event.nama));
+    if (!x.ok) baris.append(el('span', { class: 'galat' }, x.galat));
+    w.append(baris);
+  }
+}
+
+async function segarkan() {
+  const s = await api('/api/state');
+  renderPangkalan(s.pangkalan);
+  renderDO(s.deliveryOrder);
+  renderPenerima(s.penerima, s.transaksi);
+  renderLog(s.log);
+  if (document.activeElement !== $('waktu')) $('waktu').value = s.waktuSimulasi;
+}
+
+async function pilihKartuDO(doId) {
+  pilihDO = doId;
+  for (const nama of ['doId']) { const i = document.getElementById('p-' + nama); if (i) i.value = doId; }
+  const r = await panggil('DisperindagMSP', '', 'RiwayatAset', ['DO#' + doId]);
+  const f = FUNGSI.find(x => x.n === 'RiwayatAset');
+  const kotak = el('div', { class: 'hasil ok' });
+  kotak.append(el('div', { class: 'judul ok-teks' }, 'RIWAYAT DO#' + doId + ' (getHistoryForKey)'));
+  if (r.ok) {
+    const t = el('table');
+    t.append(el('tr', {}, ...['Waktu', 'Transaksi', 'Status'].map(h => el('th', {}, h))));
+    for (const h of r.hasil) t.append(el('tr', {}, el('td', {}, h.waktu), el('td', {}, h.txId), el('td', {}, h.nilai.status)));
+    kotak.append(t);
+  } else kotak.append(el('div', {}, r.galat));
+  $('hasil').replaceChildren(kotak);
+  await segarkan();
+}
+
+// ---------- pengaturan ----------
+async function dataAwal() {
+  const langkah = [
+    ['DisperindagMSP', '', 'DaftarkanPangkalan', ['PGK001', 'Pangkalan Maju', 'AGN01', '500']],
+    ['DisperindagMSP', '', 'DaftarkanPenerima', ['PNR001', 'PGK001', 'RUMAH_TANGGA', '3']]
+  ];
+  for (const [m, i, f, a] of langkah) await panggil(m, i, f, a);
+  await segarkan();
+}
+
+async function resetLedger() {
+  if (!confirm('Hapus seluruh data ledger tiruan dan mulai dari awal?')) return;
+  await api('/api/reset', {});
+  pilihDO = null;
+  $('hasil').replaceChildren(el('div', { class: 'kosong' }, 'Ledger dikosongkan.'));
+  await segarkan();
+}
+
+async function aturWaktu() {
+  const r = await api('/api/waktu', { iso: $('waktu').value.trim() });
+  if (!r.ok) { alert(r.galat); return; }
+  await segarkan();
+}
+
+isiFungsi();
+$('msp').addEventListener('change', ubahKotakId);
+$('fungsi').addEventListener('change', pilihFungsi);
+$('jalankan').addEventListener('click', jalankan);
+$('data-awal').addEventListener('click', dataAwal);
+$('reset').addEventListener('click', resetLedger);
+$('set-waktu').addEventListener('click', aturWaktu);
+pilihFungsi();
+segarkan();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+Uji chaincode 'lpg' pada test-network, 2026-12-26T16:53:21Z
+Committed chaincode definition for chaincode 'lpg' on channel 'mychannel':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+
+Mendaftarkan disperindag pada Org1: lpg.peran=DISPERINDAG:ecert
+2026/12/26 16:53:22 [INFO] Configuration file location: /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] Created a default configuration file at /home/codespace/.fabric-ca-client/fabric-ca-client-config.yaml
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/26 16:53:22 [INFO] encoded CSR
+2026/12/26 16:53:22 [INFO] Stored client certificate at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/disperindag@org1.example.com/msp/signcerts/cert.pem
+2026/12/26 16:53:22 [INFO] Stored root CA certificate at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/disperindag@org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/26 16:53:22 [INFO] Stored Issuer public key at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/disperindag@org1.example.com/msp/IssuerPublicKey
+2026/12/26 16:53:22 [INFO] Stored Issuer revocation public key at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/disperindag@org1.example.com/msp/IssuerRevocationPublicKey
+Mendaftarkan spbe pada Org1: lpg.peran=SPBE:ecert
+2026/12/26 16:53:22 [INFO] Configuration file location: /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/26 16:53:22 [INFO] encoded CSR
+2026/12/26 16:53:22 [INFO] Stored client certificate at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/spbe@org1.example.com/msp/signcerts/cert.pem
+2026/12/26 16:53:22 [INFO] Stored root CA certificate at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/spbe@org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/26 16:53:22 [INFO] Stored Issuer public key at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/spbe@org1.example.com/msp/IssuerPublicKey
+2026/12/26 16:53:22 [INFO] Stored Issuer revocation public key at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/spbe@org1.example.com/msp/IssuerRevocationPublicKey
+Mendaftarkan agen1 pada Org2: lpg.peran=AGEN:ecert,agenId=AGN01:ecert
+2026/12/26 16:53:22 [INFO] Configuration file location: /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/26 16:53:22 [INFO] encoded CSR
+2026/12/26 16:53:22 [INFO] Stored client certificate at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/agen1@org2.example.com/msp/signcerts/cert.pem
+2026/12/26 16:53:22 [INFO] Stored root CA certificate at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/agen1@org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/26 16:53:22 [INFO] Stored Issuer public key at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/agen1@org2.example.com/msp/IssuerPublicKey
+2026/12/26 16:53:22 [INFO] Stored Issuer revocation public key at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/agen1@org2.example.com/msp/IssuerRevocationPublicKey
+Mendaftarkan pangkalan1 pada Org2: lpg.peran=PANGKALAN:ecert,pangkalanId=PGK001:ecert
+2026/12/26 16:53:22 [INFO] Configuration file location: /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:22 [INFO] TLS Enabled
+2026/12/26 16:53:23 [INFO] TLS Enabled
+2026/12/26 16:53:23 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/26 16:53:23 [INFO] encoded CSR
+2026/12/26 16:53:23 [INFO] Stored client certificate at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/pangkalan1@org2.example.com/msp/signcerts/cert.pem
+2026/12/26 16:53:23 [INFO] Stored root CA certificate at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/pangkalan1@org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/26 16:53:23 [INFO] Stored Issuer public key at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/pangkalan1@org2.example.com/msp/IssuerPublicKey
+2026/12/26 16:53:23 [INFO] Stored Issuer revocation public key at /home/codespace/fabric-lpg/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/pangkalan1@org2.example.com/msp/IssuerRevocationPublicKey
+
+== N1 Disperindag mendaftarkan pangkalan
+   disperindag DaftarkanPangkalan PGK001 Pangkalan Maju AGN01 500
+[34m2026-12-26 16:53:25.390 UTC 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"tipe\":\"Pangkalan\",\"pangkalanId\":\"PGK001\",\"nama\":\"Pangkalan Maju\",\"agenId\":\"AGN01\",\"kuotaBulanan\":500,\"kuotaTerpakai\":0,\"stokIsi\":0,\"periode\":\"2026-12\",\"status\":\"AKTIF\",\"dibuatPada\":\"2026-12-26T16:53:23.315Z\"}" 
+   => LULUS
+
+== N2 Disperindag mendaftarkan penerima
+   disperindag DaftarkanPenerima PNR001 PGK001 RUMAH_TANGGA 3
+[34m2026-12-26 16:53:27.554 UTC 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"tipe\":\"Penerima\",\"penerimaId\":\"PNR001\",\"pangkalanId\":\"PGK001\",\"kategori\":\"RUMAH_TANGGA\",\"kuotaBulanan\":3,\"kuotaTerpakai\":0,\"periode\":\"2026-12\"}" 
+   => LULUS
+
+== N3 Agen mengajukan pesanan isi
+   agen1 AjukanPesananIsi DO001 PGK001 100
+[34m2026-12-26 16:53:29.720 UTC 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"tipe\":\"DeliveryOrder\",\"doId\":\"DO001\",\"pangkalanId\":\"PGK001\",\"agenId\":\"AGN01\",\"jumlahDO\":100,\"jumlahTerisi\":0,\"jumlahDiterimaAgen\":0,\"jumlahDimuat\":0,\"jumlahDiterimaPangkalan\":0,\"sopirId\":null,\"titikSelisih\":null,\"catatan\":null,\"status\":\"DIAJUKAN\",\"tahap\":[{\"status\":\"DIAJUKAN\",\"waktu\":\"2026-12-26T16:53:27.670Z\",\"oleh\":\"Org2MSP\"}]}" 
+   => LULUS
+
+== N4 SPBE menerbitkan DO
+   spbe TerbitkanDO DO001
+[34m2026-12-26 16:53:31.976 UTC 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"tipe\":\"DeliveryOrder\",\"doId\":\"DO001\",\"pangkalanId\":\"PGK001\",\"agenId\":\"AGN01\",\"jumlahDO\":100,\"jumlahTerisi\":0,\"jumlahDiterimaAgen\":0,\"jumlahDimuat\":0,\"jumlahDiterimaPangkalan\":0,\"sopirId\":null,\"titikSelisih\":null,\"catatan\":null,\"status\":\"DITERBITKAN\",\"tahap\":[{\"status\":\"DIAJUKAN\",\"waktu\":\"2026-12-26T16:53:27.670Z\",\"oleh\":\"Org2MSP\"},{\"status\":\"DITERBITKAN\",\"waktu\":\"2026-12-26T16:53:29.933Z\",\"oleh\":\"Org1MSP\"}]}" 
+   => LULUS
+
+== N5 SPBE mencatat hasil isi
+   spbe CatatHasilIsi DO001 100 true
+[34m2026-12-26 16:53:34.131 UTC 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"tipe\":\"DeliveryOrder\",\"doId\":\"DO001\",\"pangkalanId\":\"PGK001\",\"agenId\":\"AGN01\",\"jumlahDO\":100,\"jumlahTerisi\":100,\"jumlahDiterimaAgen\":0,\"jumlahDimuat\":0,\"jumlahDiterimaPangkalan\":0,\"sopirId\":null,\"titikSelisih\":null,\"catatan\":null,\"status\":\"TERISI\",\"tahap\":[{\"status\":\"DIAJUKAN\",\"waktu\":\"2026-12-26T16:53:27.670Z\",\"oleh\":\"Org2MSP\"},{\"status\":\"DITERBITKAN\",\"waktu\":\"2026-12-26T16:53:29.933Z\",\"oleh\":\"Org1MSP\"},{\"status\":\"TERISI\",\"waktu\":\"2026-12-26T16:53:32.093Z\",\"oleh\":\"Org1MSP\"}]}" 
+   => LULUS
+
+== N6 Agen menerima tabung
+   agen1 TerimaDiAgen DO001 100
+[34m2026-12-26 16:53:36.316 UTC 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"tipe\":\"DeliveryOrder\",\"doId\":\"DO001\",\"pangkalanId\":\"PGK001\",\"agenId\":\"AGN01\",\"jumlahDO\":100,\"jumlahTerisi\":100,\"jumlahDiterimaAgen\":100,\"jumlahDimuat\":0,\"jumlahDiterimaPangkalan\":0,\"sopirId\":null,\"titikSelisih\":null,\"catatan\":null,\"status\":\"DITERIMA_AGEN\",\"tahap\":[{\"status\":\"DIAJUKAN\",\"waktu\":\"2026-12-26T16:53:27.670Z\",\"oleh\":\"Org2MSP\"},{\"status\":\"DITERBITKAN\",\"waktu\":\"2026-12-26T16:53:29.933Z\",\"oleh\":\"Org1MSP\"},{\"status\":\"TERISI\",\"waktu\":\"2026-12-26T16:53:32.093Z\",\"oleh\":\"Org1MSP\"},{\"status\":\"DITERIMA_AGEN\",\"waktu\":\"2026-12-26T16:53:34.272Z\",\"oleh\":\"Org2MSP\"}]}" 
+   => LULUS
+
+== N7 Agen mengirim tabung
+   agen1 KirimTabung DO001 SOPIR01 100
+[34m2026-12-26 16:53:38.485 UTC 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"tipe\":\"DeliveryOrder\",\"doId\":\"DO001\",\"pangkalanId\":\"PGK001\",\"agenId\":\"AGN01\",\"jumlahDO\":100,\"jumlahTerisi\":100,\"jumlahDiterimaAgen\":100,\"jumlahDimuat\":100,\"jumlahDiterimaPangkalan\":0,\"sopirId\":\"SOPIR01\",\"titikSelisih\":null,\"catatan\":null,\"status\":\"DIKIRIM\",\"tahap\":[{\"status\":\"DIAJUKAN\",\"waktu\":\"2026-12-26T16:53:27.670Z\",\"oleh\":\"Org2MSP\"},{\"status\":\"DITERBITKAN\",\"waktu\":\"2026-12-26T16:53:29.933Z\",\"oleh\":\"Org1MSP\"},{\"status\":\"TERISI\",\"waktu\":\"2026-12-26T16:53:32.093Z\",\"oleh\":\"Org1MSP\"},{\"status\":\"DITERIMA_AGEN\",\"waktu\":\"2026-12-26T16:53:34.272Z\",\"oleh\":\"Org2MSP\"},{\"status\":\"DIKIRIM\",\"waktu\":\"2026-12-26T16:53:36.444Z\",\"oleh\":\"Org2MSP\"}]}" 
+   => LULUS
+
+== N8 Pangkalan menerima tabung
+   pangkalan1 TerimaDiPangkalan DO001 100
+[34m2026-12-26 16:53:40.678 UTC 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"tipe\":\"DeliveryOrder\",\"doId\":\"DO001\",\"pangkalanId\":\"PGK001\",\"agenId\":\"AGN01\",\"jumlahDO\":100,\"jumlahTerisi\":100,\"jumlahDiterimaAgen\":100,\"jumlahDimuat\":100,\"jumlahDiterimaPangkalan\":100,\"sopirId\":\"SOPIR01\",\"titikSelisih\":null,\"catatan\":null,\"status\":\"DITERIMA\",\"tahap\":[{\"status\":\"DIAJUKAN\",\"waktu\":\"2026-12-26T16:53:27.670Z\",\"oleh\":\"Org2MSP\"},{\"status\":\"DITERBITKAN\",\"waktu\":\"2026-12-26T16:53:29.933Z\",\"oleh\":\"Org1MSP\"},{\"status\":\"TERISI\",\"waktu\":\"2026-12-26T16:53:32.093Z\",\"oleh\":\"Org1MSP\"},{\"status\":\"DITERIMA_AGEN\",\"waktu\":\"2026-12-26T16:53:34.272Z\",\"oleh\":\"Org2MSP\"},{\"status\":\"DIKIRIM\",\"waktu\":\"2026-12-26T16:53:36.444Z\",\"oleh\":\"Org2MSP\"},{\"status\":\"DITERIMA\",\"waktu\":\"2026-12-26T16:53:38.638Z\",\"oleh\":\"Org2MSP\"}]}" 
+   => LULUS
+
+== N9 Pangkalan menjual ke penerima
+   pangkalan1 JualKePenerima TRX001 PNR001 2
+[34m2026-12-26 16:53:42.849 UTC 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"tipe\":\"TransaksiPenjualan\",\"trxId\":\"TRX001\",\"penerimaId\":\"PNR001\",\"pangkalanId\":\"PGK001\",\"jumlah\":2,\"waktu\":\"2026-12-26T16:53:40.800Z\"}" 
+   => LULUS
+
+== Keadaan DO: DO#DO001.status harus DITERIMA
+   {"tipe":"DeliveryOrder","doId":"DO001","pangkalanId":"PGK001","agenId":"AGN01","jumlahDO":100,"jumlahTerisi":100,"jumlahDiterimaAgen":100,"jumlahDimuat":100,"jumlahDiterimaPangkalan":100,"sopirId":"SOPIR01","titikSelisih":null,"catatan":null,"status":"DITERIMA","tahap":[{"status":"DIAJUKAN","waktu":"2026-12-26T16:53:27.670Z","oleh":"Org2MSP"},{"status":"DITERBITKAN","waktu":"2026-12-26T16:53:29.933Z","oleh":"Org1MSP"},{"status":"TERISI","waktu":"2026-12-26T16:53:32.093Z","oleh":"Org1MSP"},{"status":"DITERIMA_AGEN","waktu":"2026-12-26T16:53:34.272Z","oleh":"Org2MSP"},{"status":"DIKIRIM","waktu":"2026-12-26T16:53:36.444Z","oleh":"Org2MSP"},{"status":"DITERIMA","waktu":"2026-12-26T16:53:38.638Z","oleh":"Org2MSP"}]}
+   => LULUS
+
+== Keadaan stok: PGK#PGK001.stokIsi harus 98
+   {"tipe":"Pangkalan","pangkalanId":"PGK001","nama":"Pangkalan Maju","agenId":"AGN01","kuotaBulanan":500,"kuotaTerpakai":100,"stokIsi":98,"periode":"2026-12","status":"AKTIF","dibuatPada":"2026-12-26T16:53:23.315Z"}
+   => LULUS
+
+== Keadaan kuota: PGK#PGK001.kuotaTerpakai harus 100
+   {"tipe":"Pangkalan","pangkalanId":"PGK001","nama":"Pangkalan Maju","agenId":"AGN01","kuotaBulanan":500,"kuotaTerpakai":100,"stokIsi":98,"periode":"2026-12","status":"AKTIF","dibuatPada":"2026-12-26T16:53:23.315Z"}
+   => LULUS
+
+== T1 Pangkalan mencoba mengajukan pesanan (harus ditolak: AKSES_DITOLAK)
+   pangkalan1 AjukanPesananIsi DO002 PGK001 10
+Error: endorsement failure during invoke. response: status:500 message:"AKSES_DITOLAK: organisasi Org2MSP tidak berhak memanggil fungsi ini" 
+   => LULUS
+
+== T2 Pesanan melebihi kuota pangkalan (harus ditolak: KUOTA_TERLAMPAUI)
+   agen1 AjukanPesananIsi DO003 PGK001 500
+Error: endorsement failure during invoke. response: status:500 message:"KUOTA_TERLAMPAUI: kuota terpakai 100 + 500 melebihi kuota bulanan 500" 
+   => LULUS
+
+== T3 DO yang sudah diterima diterbitkan lagi (harus ditolak: TRANSISI_TIDAK_SAH)
+   spbe TerbitkanDO DO001
+Error: endorsement failure during invoke. response: status:500 message:"TRANSISI_TIDAK_SAH: TerbitkanDO tidak boleh dipanggil dari status DITERIMA" 
+   => LULUS
+
+== T4 Penjualan melebihi kuota penerima (harus ditolak: KUOTA_PENERIMA_TERLAMPAUI)
+   pangkalan1 JualKePenerima TRX002 PNR001 2
+Error: endorsement failure during invoke. response: status:500 message:"KUOTA_PENERIMA_TERLAMPAUI: kuota terpakai 2 + 2 melebihi kuota bulanan penerima 3" 
+   => LULUS
+
+== Stok tidak berubah oleh penolakan: PGK#PGK001.stokIsi harus 98
+   {"tipe":"Pangkalan","pangkalanId":"PGK001","nama":"Pangkalan Maju","agenId":"AGN01","kuotaBulanan":500,"kuotaTerpakai":100,"stokIsi":98,"periode":"2026-12","status":"AKTIF","dibuatPada":"2026-12-26T16:53:23.315Z"}
+   => LULUS
+
+== Kuota tidak berubah oleh penolakan: PGK#PGK001.kuotaTerpakai harus 100
+   {"tipe":"Pangkalan","pangkalanId":"PGK001","nama":"Pangkalan Maju","agenId":"AGN01","kuotaBulanan":500,"kuotaTerpakai":100,"stokIsi":98,"periode":"2026-12","status":"AKTIF","dibuatPada":"2026-12-26T16:53:23.315Z"}
+   => LULUS
+
+== Q1 Riwayat DO001 (getHistoryForKey)
+   2026-12-26T16:53:38.638Z 7678f9b20773 DITERIMA
+   2026-12-26T16:53:36.444Z ee8390aa306b DIKIRIM
+   2026-12-26T16:53:34.272Z c24728cfeccb DITERIMA_AGEN
+   2026-12-26T16:53:32.093Z 003b1a74d49f TERISI
+   2026-12-26T16:53:29.933Z 1e384fce2ea9 DITERBITKAN
+   2026-12-26T16:53:27.670Z 2488c4536a9f DIAJUKAN
+   => LULUS
+
+== Q2 Laporan bulanan PGK001
+   {"pangkalanId":"PGK001","periode":"2026-12","kuotaBulanan":500,"kuotaTerpakai":100,"stokSaatIni":98,"deliveryOrder":{"perStatus":{"DITERIMA":1},"totalDipesan":100,"totalDiterima":100},"penjualan":{"jumlahTransaksi":1,"totalTerjual":2}}
+   => LULUS
+
+Ringkasan: 20 lulus, 0 gagal.
+Keluaran tersimpan di /workspaces/tb-blockchain-lpg/hasil-uji/uji-20261226T165321Z.txt
